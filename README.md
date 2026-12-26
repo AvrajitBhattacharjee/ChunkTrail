@@ -16,6 +16,26 @@ Reading, extraction and checks are rules and use no language model. An AI servic
 answers is optional, and off until you switch it on. Scans need the optional OCR add-on, which runs small neural
 networks on your own machine.
 
+## See it work
+
+All screens are from the real program, with the fictional sample documents that come with it. Waiting times are cut.
+
+**Load documents, and look only at the exceptions**
+
+![Sample documents are loaded, checked, and a wrong result in a certificate is shown on the page](docs/images/review.gif)
+
+**From the page to fields, chunks and changes between versions**
+
+![Extracted fields and chunks are highlighted on the page, and version 2 is compared with version 1](docs/images/compare.gif)
+
+**Ask a question and open the source** (needs an AI service)
+
+![A question is answered with a source, and the source opens at its place on the page](docs/images/ask.gif)
+
+**Take only the parts your application needs**
+
+![The AI pipeline page, the passage tester and the integration page](docs/images/parts.gif)
+
 ## Start
 
 You need Python 3.11 or newer; it was tested with 3.13 on Windows.
@@ -198,6 +218,12 @@ example has only been tested with a stand-in for the service.
 
 `confidence` is a rule-based score: how sure the text recognition was, times how clearly the label matched. It is
 not a measured probability.
+
+### Storage and PostgreSQL
+
+Data is in one SQLite file, and files are in a folder. [docs/STORAGE.md](docs/STORAGE.md) explains every table and file,
+the way of a document from import to search, backup, and what to change to use PostgreSQL. PostgreSQL is not built in;
+[docs/postgres_schema.sql](docs/postgres_schema.sql) has the tables and ranking functions, tested with real data.
 
 ## Other kinds of documents
 

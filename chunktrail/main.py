@@ -219,7 +219,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/v1/documents", tags=["documents"])
     def documents(_: Viewer, external_id: str | None = None, status: str | None = None,
                   limit: Annotated[int, Query(ge=1, le=500)] = 200):
-        where, args = ["1"], []
+        where, args = ["1=1"], []
         for col, value in (("external_id", external_id), ("status", status)):
             if value:
                 where.append(f"d.{col}=?")

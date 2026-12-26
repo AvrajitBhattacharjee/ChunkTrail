@@ -39,6 +39,8 @@ def merge(words, meaning, share):
 
 
 class Index:
+    """Tables: ai_docs, passages, passage_words (word index), vectors, ai_state. See docs/STORAGE.md."""
+
     def __init__(self, svc):
         self.svc, self.store = svc, svc.store
         self.provider = Provider(svc.settings, svc.store)
@@ -69,7 +71,7 @@ class Index:
     @staticmethod
     def _touch(db):
         db.execute("INSERT INTO ai_state VALUES('revision','1') "
-                   "ON CONFLICT(name) DO UPDATE SET spec=CAST(CAST(spec AS INTEGER)+1 AS TEXT)")
+                   "ON CONFLICT(name) DO UPDATE SET spec=CAST(CAST(ai_state.spec AS INTEGER)+1 AS TEXT)")
 
     def counts(self):
         key = self.provider.vector_key
@@ -178,7 +180,7 @@ class Index:
         return out
 
     def _vectors(self):
-        """All vectors in memory. Exact search over 100,000 passages takes some 50 ms."""
+        """All vectors in memory, read from the table when it has changed. Exact search over 100,000 passages takes some 50 ms."""
         with self.lock:
             now_at = (self.revision(), self.provider.vector_key)
             if self.matrix is None or self.matrix[0] != now_at:

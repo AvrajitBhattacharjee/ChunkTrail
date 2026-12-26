@@ -51,7 +51,7 @@ export async function showConnect() {
   events.push(...(await call("/overview")).events);
   if (ticket !== S.ticket) return;
   const key = '-H "X-API-Key: YOUR_KEY"', step = (head, text, cmd, extra) => h("div.step", {}, h("div", {}, h("h3", {}, head), h("p.soft", {}, text), extra), code(cmd));
-  show(h("div.page.mid", {}, title("Integration", "How another application sends documents, gets results and stays up to date. The commands are written for bash.", h("a.btn", { href: "/docs", target: "_blank", rel: "noopener" }, "API reference")),
+  show(h("div.page.mid", {}, title("Integration", "How another application sends documents, gets results and stays up to date. The curl commands are written for bash.", h("a.btn", { href: "/docs", target: "_blank", rel: "noopener" }, "API reference")),
     card("Setup", step("1. Give each application its own key", "Set this on the server and start it again. An application that sends files needs the reviewer role; one that only reads needs viewer. The webhook lines are optional.", '$env:CHUNKTRAIL_KEYS = "erp:reviewer:KEY_1,portal:viewer:KEY_2,qa:admin:KEY_3"\n$env:CHUNKTRAIL_WEBHOOK_URL = "https://your-app.example/hooks/documents"\n$env:CHUNKTRAIL_WEBHOOK_SECRET = "SHARED_SECRET"\npython -m chunktrail')),
     card("For every document",
       step("2. Send the file", "Use your own ID for the document. Sending the same ID again adds a new version. The answer comes at once and holds the document ID; the result follows later.", `curl ${key} -F external_id=SOP-142 -F file=@sop.pdf ${base}/documents`),

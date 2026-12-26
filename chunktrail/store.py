@@ -1,4 +1,11 @@
-"""SQLite storage. Every change and its audit entry share one transaction."""
+"""SQLite storage. Every change and its audit entry share one transaction.
+
+The database is one file, data/chunktrail.db. Original files and figures are not in it;
+they are in data/files (see Service.source and Service._save in service.py).
+
+This module is the place to start for another database, such as PostgreSQL. docs/STORAGE.md
+lists every change that needs, and docs/postgres_schema.sql has the tables.
+"""
 
 import hashlib
 import json
@@ -9,6 +16,7 @@ from datetime import datetime, timezone
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents(
+  -- One row for each version. doc_key joins the versions of a document.
   n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE, doc_key TEXT NOT NULL,
   external_id TEXT, version INTEGER NOT NULL, filename TEXT NOT NULL, kind TEXT NOT NULL,
   sha256 TEXT NOT NULL, size INTEGER NOT NULL, meta TEXT NOT NULL DEFAULT '{}',
@@ -26,6 +34,7 @@ CREATE TABLE IF NOT EXISTS chunks(
   hash TEXT, tags TEXT, change TEXT, dup_of TEXT, dup_score REAL);
 CREATE INDEX IF NOT EXISTS chunks_doc ON chunks(doc_id, seq);
 CREATE INDEX IF NOT EXISTS chunks_hash ON chunks(hash);
+-- Fingerprints for finding nearly equal text.
 CREATE TABLE IF NOT EXISTS bands(band TEXT, chunk_id TEXT, doc_id TEXT);
 CREATE INDEX IF NOT EXISTS bands_band ON bands(band);
 CREATE INDEX IF NOT EXISTS bands_doc ON bands(doc_id);
@@ -37,15 +46,18 @@ CREATE TABLE IF NOT EXISTS checks(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id T
 CREATE TABLE IF NOT EXISTS doctypes(name TEXT PRIMARY KEY, spec TEXT, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, type TEXT,
   doc_id TEXT, payload TEXT, attempts INTEGER DEFAULT 0, next_try REAL DEFAULT 0, delivered_at TEXT);
+-- Each entry holds the hash of the one before. The hash covers the exact text of "detail".
 CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY, at TEXT, actor TEXT, action TEXT,
   doc_id TEXT, detail TEXT, prev TEXT, hash TEXT);
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit
   BEGIN SELECT RAISE(ABORT, 'the audit trail cannot be changed'); END;
 CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit
   BEGIN SELECT RAISE(ABORT, 'the audit trail cannot be changed'); END;
+-- Word index of the chunks. FTS5 exists only in SQLite.
 CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(
   chunk_id UNINDEXED, doc_id UNINDEXED, heading, body, tokenize='porter unicode61');
 
+-- What the AI parts store: passages, their word index and vectors, answers, and the log of calls.
 CREATE TABLE IF NOT EXISTS ai_docs(doc_id TEXT PRIMARY KEY, stamp TEXT NOT NULL, passages INTEGER, at TEXT);
 CREATE TABLE IF NOT EXISTS passages(
   n INTEGER PRIMARY KEY, id TEXT UNIQUE, doc_id TEXT NOT NULL, seq INTEGER, kind TEXT, path TEXT,
@@ -53,6 +65,7 @@ CREATE TABLE IF NOT EXISTS passages(
   words INTEGER, hash TEXT);
 CREATE INDEX IF NOT EXISTS passages_doc ON passages(doc_id, seq);
 CREATE INDEX IF NOT EXISTS passages_hash ON passages(hash);
+-- 4-byte floats, one after the other. Equal text has one vector for each model.
 CREATE TABLE IF NOT EXISTS vectors(hash TEXT, model TEXT, vector BLOB, PRIMARY KEY(hash, model)) WITHOUT ROWID;
 CREATE VIRTUAL TABLE IF NOT EXISTS passage_words USING fts5(place, body, tokenize='porter unicode61');
 CREATE TABLE IF NOT EXISTS answers(key TEXT PRIMARY KEY, at TEXT, words TEXT, model TEXT, scope TEXT,
@@ -65,7 +78,7 @@ CREATE TABLE IF NOT EXISTS ai_state(name TEXT PRIMARY KEY, spec TEXT);
 JSON_COLUMNS = {"meta", "type_scores", "page_sizes", "stages", "parse", "extra", "path",
                 "rows", "cell_conf", "cell_boxes", "notes", "boxes", "tags", "payload", "detail", "data",
                 "spec", "box", "chunk_ids", "result"}
-GENESIS = "0" * 64
+GENESIS = "0" * 64                              # stands before the first audit entry
 
 
 def now():
@@ -103,7 +116,7 @@ class Store:
 
     @contextmanager
     def tx(self):
-        """A write transaction. Writers take turns."""
+        """A write transaction. Writers take turns; the audit chain and the order of events need that."""
         with self.lock:
             db = self._connect()
             try:
@@ -120,6 +133,7 @@ class Store:
                 db.close()
 
     def all(self, sql, *args):
+        """Read rows as dictionaries. Readers do not wait for a writer (WAL)."""
         db = self._connect()
         try:
             return db.execute(sql, args).fetchall()

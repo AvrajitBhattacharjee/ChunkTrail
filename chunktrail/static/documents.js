@@ -82,7 +82,10 @@ async function load(id) {
   const j = S.jump;
   if (j && j.document_id === id && S.chunks.length) {
     S.jump = null; S.stage = j.stage; draw();
-    if (j.chunk_id) chooseFromPage(`c:${j.chunk_id}`);
+    const looked = [...new Set(j.hint.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [])];
+    const has = (c) => { const own = new Set(`${c.path.join(" ")} ${c.text}`.toLowerCase().match(/[\p{L}\p{N}]+/gu)); return looked.filter((w) => own.has(w)).length; };
+    const best = S.chunks.filter((c) => j.chunk_ids.includes(c.id)).map((c) => [has(c), c.id]).sort((a, b) => b[0] - a[0])[0];
+    if (best) chooseFromPage(`c:${best[1]}`);
   } else draw();
   if (busy) setTimeout(() => { if (ticket === S.ticket) load(id).catch((e) => toast(e.message)); }, 800);
 }
@@ -90,7 +93,7 @@ function draw() {
   const d = S.doc, view = $("#view");
   if (!view) return;
   const keep = view.querySelector(".panel")?.scrollTop || 0, stage = view.dataset.stage, side = view.querySelector(".line")?.scrollLeft || 0;
-  const fact = (k, v) => v && h("span", {}, h("span", {}, k), v);
+  const fact = (k, v) => !!v && h("span", {}, h("span", {}, k), v);
   const band = h("div.band", {}, h("div.crumb", {}, h("a", { href: "#/documents" }, "Documents"), ` / ${d.id}`),
     h("div.row.head", {}, h("h1.grow", {}, d.title || d.filename), state(STATUS[d.status], d.status),
       d.versions.length > 1 && h("select", { "aria-label": "Version", onchange: (e) => { location.hash = `#/documents/${e.target.value}`; } }, d.versions.map((v) => h("option", { value: v.id, selected: v.id === d.id }, `Version ${v.version} (${STATUS[v.status].toLowerCase()})`)))),
@@ -137,7 +140,7 @@ async function drawSource() {
     let last = "";
     const old = box.querySelector(".source")?.scrollTop || 0;
     const text = h("div.source", {}, h("div.reading", {}, h("h2", {}, d.title), S.chunks.map((c) => {
-      const head = crumbs(c), show = head !== last && c.path.length; last = head;
+      const head = crumbs(c), show = head !== last && c.path.length > 0; last = head;
       return [show && h("h3", {}, c.path.at(-1)), h("div", { class: on(c) ? "on" : "", onclick: () => chooseFromPage(`c:${c.id}`) }, c.rows ? grid(c.rows) : c.kind === "image" ? asset(c) : c.text)];
     })));
     box.replaceChildren(h("div.tools", {}, h("span.small.soft", {}, `${d.kind === "txt" ? "Text" : "Word"} files have no fixed pages. This is the text in reading order.`)), text);

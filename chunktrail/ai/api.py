@@ -1,6 +1,7 @@
 """HTTP API of the AI parts. Each one can be used without the others."""
 
 import json
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 
 from fastapi import HTTPException, Query, Response
@@ -170,9 +171,9 @@ def add_routes(app, svc, users, limit):
     @app.get("/api/v1/ai/usage", tags=["ai"])
     def usage(_: Admin, days: Annotated[int, Query(ge=1, le=365)] = 30):
         """Calls, tokens, cost and errors of the AI service."""
-        since = "date('now', ?)"
-        back = f"-{days - 1} days"
-        group = ("COUNT(*) AS calls, SUM(status='failed') AS failed, SUM(status='reused') AS reused, "
+        since = "?"
+        back = (datetime.now(timezone.utc) - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+        group = ("COUNT(*) AS calls, COUNT(CASE WHEN status='failed' THEN 1 END) AS failed, COUNT(CASE WHEN status='reused' THEN 1 END) AS reused, "
                  "COALESCE(SUM(tokens_in),0) AS tokens_in, COALESCE(SUM(tokens_out),0) AS tokens_out, "
                  "SUM(cost) AS cost, CAST(AVG(CASE WHEN status='ok' THEN ms END) AS INTEGER) AS ms")
         q = svc.store.all

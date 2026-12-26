@@ -185,6 +185,7 @@ class Service:
         return {**doc, "already_known": False}
 
     def source(self, doc):
+        """The original file. It is never changed; processing checks it against its SHA-256."""
         return self.files / doc["id"] / f"source.{doc['kind']}"
 
     # ---- pipeline ----

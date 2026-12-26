@@ -107,7 +107,8 @@ export function code(text) {
 }
 export function grid(rows) { return h("div.wrap", {}, h("table.grid", {}, rows.map((r, i) => r.some(Boolean) && h("tr", {}, r.map((c) => h(i ? "td" : "th", {}, c)))))); }
 // Open a document at the place a search result or a source points to.
-export function openAt(p) {
-  S.jump = { document_id: p.document_id, chunk_id: p.chunk_id || p.chunk_ids?.[0], stage: p.kind === "values" ? "extract" : "chunk" };
+// A passage can hold several chunks. The hint, such as the answer, decides which one is shown.
+export function openAt(p, hint = "") {
+  S.jump = { document_id: p.document_id, chunk_ids: p.chunk_id ? [p.chunk_id] : p.chunk_ids || [], hint, stage: p.kind === "values" ? "extract" : "chunk" };
   location.hash = `#/documents/${p.document_id}`;
 }
