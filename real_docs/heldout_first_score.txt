@@ -1,0 +1,18 @@
+
+Table cells: 20 of 27 right (74.1%)
+   miss  smpc_tabrecta p13 [Partial response (PR), n (%) / Cohort 4]: wanted '27 (39.1)', row None
+   miss  smpc_tabrecta p13 [Complete response (CR), n (%) / Cohort 6]: wanted '0 (0.0)', row None
+   miss  smpc_tabrecta p13 [Number of responders, n / Overall previously]: wanted '44', row None
+   miss  label_ocrevus p14 [Annualized Relapse Rate (Primary Endpoint) / Study 1 OCREVUS]: wanted '0.156', row None
+   miss  label_ocrevus p14 [Mean number of T1 Gd-enhancing lesions per MRI / Study 2 REBIF]: wanted '0.416', row None
+   miss  sap_nct04701983 p66 [Week 12 (Visit 8) / SGRQ]: wanted '71-126', row [('Scheduled visit Visit 1 (W-5 to W-3)', 'Week 12 (Visit 8)'), ('Targeted study day -35', '85'), ('Pre-BD spirometry spirometry', '71-98'), ('Post-BD spirometry spirometry', '71-126'), ('SGRQ PGIC PGIS BODE EQ-', '2-126'), ('SGRQ PGIC PGIS BODE EQ-', ''), ('SGRQ PGIC PGIS BODE EQ- Index score', ''), ('SGRQ PGIC PGIS BODE EQ- 5D- 5L', '')]
+   miss  sap_nct04701983 p66 [Week 52 / Pre-BD]: wanted '351-379', row None
+
+Questions answered by the best 5 of 7,277 passages: 6 of 10 right (60.0%)
+   miss  What was the partial response rate in the Tabrecta GEOMETRY mono-1 trial for previously treated patients? (smpc_tabrecta), got smpc_tabrecta.pdf p12 text; smpc_tabrecta.pdf p11 text; smpc_tabrecta.pdf p9 table; withdrawal_report_nidlegy.pdf p138 text; smpc_tabrecta.pdf p9 text
+   miss  What is the half-life of resmetirom in cirrhotic patients? (assessment_rezdiffra), got assessment_rezdiffra.pdf p130 text; assessment_rezdiffra.pdf p59 text; smpc_rezdiffra.pdf p12 text; assessment_rezdiffra.pdf p155 text; assessment_rezdiffra.pdf p176 text
+   miss  How many major protocol deviations were there in the Nidlegy trial? (withdrawal_report_nidlegy), got protocol_nct02558296.pdf p117 text; withdrawal_report_nidlegy.pdf p103 table; protocol_nct02558296.pdf p123 text; sap_nct04490915.pdf p39 text; sap_nct04806451.pdf p34 text
+   miss  Which ethnic groups took part in the Adzynma prophylaxis studies? (assessment_adzynma), got assessment_adzynma.pdf p132 text; sap_nct04701983.pdf p29 text; assessment_adzynma.pdf p184 text; review_statistical_217806.pdf p16 text; sap_nct05915702.pdf p39 text
+   4 of 10 already by the first passage
+
+Approved without a person: 44 of 48

@@ -1,0 +1,322 @@
+[
+ {
+  "file": "assessment_adzynma.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/assessment-report/adzynma-epar-public-assessment-report_en.pdf",
+  "bytes": 7630090,
+  "sha256": "6a567e71b7b55a9c298f634438cb80cfc88e0ee98984280bd6cf3342251dbb2b"
+ },
+ {
+  "file": "assessment_parsabiv.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/assessment-report/parsabiv-epar-public-assessment-report_en.pdf",
+  "bytes": 1822065,
+  "sha256": "8216cb6e78aa0f4f0b8e8883cdef26cc1181eaebc5a17d189e573de71d56fd1b"
+ },
+ {
+  "file": "assessment_rezdiffra.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/assessment-report/rezdiffra-epar-public-assessment-report_en.pdf",
+  "bytes": 5143747,
+  "sha256": "9fda85b2f706ef36e048da9cb8c200f2bfbc6dd419677a2e02d33944c911a0fa"
+ },
+ {
+  "file": "certificate_srm_1950.pdf",
+  "url": "https://tsapps.nist.gov/srmext/certificates/1950.pdf",
+  "bytes": 789144,
+  "sha256": "7146986851c857bc9fc5605e7269ef563989ea4bd52051ee9270e5448ce1c15e"
+ },
+ {
+  "file": "certificate_srm_914b.pdf",
+  "url": "https://tsapps.nist.gov/srmext/certificates/914B.pdf",
+  "bytes": 192978,
+  "sha256": "ffd73f353546372287ce9efeaee866ef3becb5c56bdeb21ec8f75aee850683f1"
+ },
+ {
+  "file": "certificate_srm_967b.pdf",
+  "url": "https://tsapps.nist.gov/srmext/certificates/967b.pdf",
+  "bytes": 367909,
+  "sha256": "2645ce03dcb096f12402490a37b863b603cbbb1554136ff3c9c4e44fe09feca1"
+ },
+ {
+  "file": "concept_paper_ich_m4q.pdf",
+  "url": "https://database.ich.org/sites/default/files/ICH_M4Q-R2_ConceptPaper_Endorsed_2021_1115.pdf",
+  "bytes": 110236,
+  "sha256": "3c53c3b210b4f354a958a22dc4c42c3dd74c8db0cc7a48a55a4d829ecccdacbd"
+ },
+ {
+  "file": "consent_nct05318040.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/40/NCT05318040/ICF_000.pdf",
+  "bytes": 369781,
+  "sha256": "1b41254fe343993b5c727122416e44e9febd1b5fe20b5bca910c92c612a98627"
+ },
+ {
+  "file": "consent_nct06529081.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/81/NCT06529081/ICF_000.pdf",
+  "bytes": 289632,
+  "sha256": "c528eba14e171c7e05cc2139383ea8642ed27c0b6ff0b757165fb51c5f725e39"
+ },
+ {
+  "file": "consent_nct06545656.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/56/NCT06545656/ICF_000.pdf",
+  "bytes": 560626,
+  "sha256": "f511d36c2db94aba39c1fb37e987988890baa40cb1061170261737884dd7d66c"
+ },
+ {
+  "file": "gdp_eu_guideline.pdf",
+  "url": "https://health.ec.europa.eu/system/files/2016-11/2013_c343_01_en_0.pdf",
+  "error": "curl: (22) The requested URL returned error: 429\ncurl: (22) The requested URL returned error: 429\ncurl: (22) The request"
+ },
+ {
+  "file": "gmp_eu_annex11.pdf",
+  "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+  "bytes": 22461,
+  "sha256": "8ec11211ba33bf88ad4e71acc6bf60fd0e7823cfa495b116872e2c287e4aebbb"
+ },
+ {
+  "file": "gmp_eu_chapter4.pdf",
+  "url": "https://health.ec.europa.eu/system/files/2016-11/chapter4_01-2011_en_0.pdf",
+  "bytes": 33311,
+  "sha256": "2a5cc412db411d5b2728706a138ae68986c36ea3390e645a305d39c839fdd50a"
+ },
+ {
+  "file": "gmp_eu_site_master_file.pdf",
+  "url": "https://health.ec.europa.eu/system/files/2016-11/2011_site_master_file_en_0.pdf",
+  "bytes": 32994,
+  "sha256": "8c026b9da330bf6dddc4917e7038800b8e59f388e69d58ee1c4436a238255774"
+ },
+ {
+  "file": "guide_ema_publishing.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/other/guide-information-human-medicines-evaluated-european-medicines-agency-what-agency-publishes-when_en.pdf",
+  "bytes": 1086232,
+  "sha256": "39b9a1e825f4674f0741d207218c1dc051b1d7d514c33adda4ab4ecb7c2dfb34"
+ },
+ {
+  "file": "guideline_ich_e6r3.pdf",
+  "url": "https://database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106.pdf",
+  "bytes": 833486,
+  "sha256": "e6ce19e36ce7d2e294f89ee89492b9e035178c3cca48984392bbd92eec9b002c"
+ },
+ {
+  "file": "guideline_ich_m4q.pdf",
+  "url": "https://database.ich.org/sites/default/files/M4Q_R1_Guideline.pdf",
+  "bytes": 273075,
+  "sha256": "c3edcf44203ad72b9eb0e01bfa3cfbcb6ab4ad6e78304bc985e3a1a03bedff58"
+ },
+ {
+  "file": "guideline_ich_q12.pdf",
+  "url": "https://database.ich.org/sites/default/files/Q12_Guideline_Step4_2019_1119.pdf",
+  "bytes": 370076,
+  "sha256": "2893dcc04038a5de8cf9aad75da571979748b942419aacc8ab4bfed980cd9a9d"
+ },
+ {
+  "file": "guideline_ich_q2r2.pdf",
+  "url": "https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130_ErrorCorrection_2025.pdf",
+  "bytes": 858527,
+  "sha256": "cd081a88c60d1e45438ef52a310c81a971e6218f827cd156f377516bc32de001"
+ },
+ {
+  "file": "guideline_ich_q7.pdf",
+  "url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
+  "bytes": 474869,
+  "sha256": "f28aff02d31b7edf6ed3026971a2283019ad51393165ffbc5efb5ae7208e1f1e"
+ },
+ {
+  "file": "guideline_ich_q9r1.pdf",
+  "url": "https://database.ich.org/sites/default/files/ICH_Q9(R1)_Guideline_Step4_2023_0126_0.pdf",
+  "bytes": 591282,
+  "sha256": "007a97272eec44c763d8e7c586212df8a7ad91a5ed403899ec90d66cfce057cc"
+ },
+ {
+  "file": "guideline_who_mqas.pdf",
+  "url": "https://sites.bu.edu/qualityofmedicalproducts/files/2017/06/2014-WHO-MQAS-TRS986-annex3.pdf",
+  "bytes": 538884,
+  "sha256": "0ba6f2d475e96dd7676724810b4ee1254cb9378c89d958d7b47b7a22f45d5c2c"
+ },
+ {
+  "file": "guideline_who_qc_labs.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/document_files/trs1003-annex3-quality-control-laboratories.pdf",
+  "bytes": 115742,
+  "sha256": "82117864fa03426c42251043524a68ad82d3011a3db3983e50331698fd4a1fb1"
+ },
+ {
+  "file": "inspection_who_lupin.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/whopir_files/WHOPIR_Lupin-Nagpur_8-11September2025.pdf",
+  "bytes": 447484,
+  "sha256": "a35321caf1086036d2ce4c4ef2567d453f16a313eb51eee64924079546ec7467"
+ },
+ {
+  "file": "inspection_who_pharmevo.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/whopir_files/WHOPIR_PharmEvo_11-13September2024.pdf",
+  "bytes": 467628,
+  "sha256": "70053bbfadeb48bee35fcd37ac5195c7ff35fa4c00110669a8ba16fd49a15fb7"
+ },
+ {
+  "file": "label_blujepa.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/218230s000lbl.pdf",
+  "bytes": 499660,
+  "sha256": "0ae2ba7e2b4dd271aac2cfbbbfd1452d800ae4559bc5a6a3fee1b1806042b743"
+ },
+ {
+  "file": "label_jardiance.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf",
+  "bytes": 5605364,
+  "sha256": "012275af7a33ad86a76c3912162a7c283a794787511fea4dcb7687df0da5dbbb"
+ },
+ {
+  "file": "label_journavx.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/219209s000lbl.pdf",
+  "bytes": 7599231,
+  "sha256": "c228e419ac1a7f08c763862858a2a63d7a23e5c70b4b76c16dbe3a95a706ca10"
+ },
+ {
+  "file": "label_ocrevus.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761053s036lbl.pdf",
+  "bytes": 1913300,
+  "sha256": "5e195483e3ac0b8fefe42d2156727f1079facfcbddb2ec82654f8c0481f344a3"
+ },
+ {
+  "file": "leaflet_whopar_in018.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/whopar_files/IN018part4v1_0.pdf",
+  "bytes": 438327,
+  "sha256": "318f3732a2acff42fbfbbc98cafe9d1d6d6bea8456d259a40c2df3cfddbbc991"
+ },
+ {
+  "file": "leaflet_whopar_ma194.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/whopar_files/MA194part4v1_0.pdf",
+  "bytes": 372804,
+  "sha256": "89e9cb2169b28d749bd9fb8b49e98794c220c0a77d7f7ef27f419133540ba2b3"
+ },
+ {
+  "file": "orphan_report_4444.pdf",
+  "url": "https://www.ema.europa.eu/system/files/documents/orphan-maintenance-report-post/h-4444-omar_en.pdf",
+  "bytes": 334876,
+  "sha256": "9e423f6ce57bb514acb61ef7748f2759c9a65a72f8fea0c6db43f2a72e86e123"
+ },
+ {
+  "file": "procedure_who_vaccines.pdf",
+  "url": "https://extranet.who.int/prequal/sites/default/files/document_files/Revised-PQ_VaccinesProcedure_June2026_0.pdf",
+  "bytes": 514048,
+  "sha256": "b71592cf91839af02e5719698c26ca1e68c589b81c58e0a0a04c60145c5bb826"
+ },
+ {
+  "file": "protocol_nct02558296.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/96/NCT02558296/Prot_SAP_000.pdf",
+  "bytes": 2563481,
+  "sha256": "3b7504ccb4791484ac7b80b9c37291caddd8c35281dc11c7c7a12d97ff9eb108"
+ },
+ {
+  "file": "quality_review_219209.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/219209Orig1s000ChemR.pdf",
+  "bytes": 3913503,
+  "sha256": "58c95c3c873c610055eddfa4ac6f5615e1dd162c12604331f626d23ce55ba834"
+ },
+ {
+  "file": "referral_amoxil.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/referral/amoxil-article-30-referral-annex-iii_en.pdf",
+  "bytes": 1609553,
+  "sha256": "371074a0296713f0821ac8fd000263572440b11f5a26216fff3d124731d9da86"
+ },
+ {
+  "file": "review_integrated_217785.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/217785Orig1s000IntegratedR.pdf",
+  "bytes": 30416757,
+  "sha256": "f544ff6699a76fbd15e0012df1e60eac1c359069a92896d3eaf8590a33b6c817"
+ },
+ {
+  "file": "review_multidiscipline_217469.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/217469Orig1s000MultidisciplineR.pdf",
+  "bytes": 12895771,
+  "sha256": "dc25013c64ca26fa8dc8e3da76c2fe58ebdc92e80453774772c1a547de91ce2c"
+ },
+ {
+  "file": "review_name_212849.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/212849Orig1s000NameR.pdf",
+  "bytes": 1863759,
+  "sha256": "0c0bf4ac2969329cc567ed46e0f1d9c0808f7a203bd98afa45ac744e2b722f5e"
+ },
+ {
+  "file": "review_other_761248.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761248Orig1s000OtherR.pdf",
+  "bytes": 2010229,
+  "sha256": "c56b5f411c8de8a7ffd4946866abda371816d928f307c3cfcb5f6b7127a24746"
+ },
+ {
+  "file": "review_statistical_217806.pdf",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/217806Orig1s000StatR.pdf",
+  "bytes": 3982573,
+  "sha256": "80878b68365c5403dce87dd35667178ec8a498ea071b82e6b7a712bc9c25517a"
+ },
+ {
+  "file": "safety_data_sheet_914b.pdf",
+  "url": "https://tsapps.nist.gov/srmext/msds/914B-MSDS.pdf",
+  "bytes": 23201,
+  "sha256": "047263d9e15cf77480010d3d1701575fea5d419248bcc7b40f573112d2cb92b2"
+ },
+ {
+  "file": "sap_nct04490915.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/15/NCT04490915/SAP_001.pdf",
+  "bytes": 1163636,
+  "sha256": "d4455d52580c39dea648ce66fa00746f5a4df694ecf903e22af9f72a5245a778"
+ },
+ {
+  "file": "sap_nct04701983.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT04701983/SAP_001.pdf",
+  "bytes": 4739891,
+  "sha256": "ccf0a6d0d154e4719b041042acba6bdf20abd93a7322c83a1d7c77e75ce67eb3"
+ },
+ {
+  "file": "sap_nct04806451.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/51/NCT04806451/SAP_001.pdf",
+  "bytes": 648492,
+  "sha256": "92b777bd768e0efb868a1710f0778d7e328b424479123d1cbbaa6df30b1bf31a"
+ },
+ {
+  "file": "sap_nct05915702.pdf",
+  "url": "https://cdn.clinicaltrials.gov/large-docs/02/NCT05915702/SAP_001.pdf",
+  "bytes": 692937,
+  "sha256": "efb3056badd5ac1a60bef6afaea69261d15f8e37fbcf20bbf217d91b46e03995"
+ },
+ {
+  "file": "slides_ich_m4q.pdf",
+  "url": "https://database.ich.org/sites/default/files/M4Q(R2)_Step%202_Slides%20to%20Accompany%20Consultation_2025_0624_SEC.pdf",
+  "bytes": 2285827,
+  "sha256": "0700a9dfeda6f872e6e42eed211f89655b538478f06c5ceb0e4671542a35a51e"
+ },
+ {
+  "file": "smpc_rezdiffra.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/rezdiffra-epar-product-information_en.pdf",
+  "bytes": 310662,
+  "sha256": "714caea9c5f31c5c08150c571626f1835e56087404e440fab5053c0d1a57f141"
+ },
+ {
+  "file": "smpc_tabrecta.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/tabrecta-epar-product-information_en.pdf",
+  "bytes": 228851,
+  "sha256": "4d31a541647a5d2f142ab7f81804223c094caed82e0879b8e4c17896418b4a9c"
+ },
+ {
+  "file": "smpc_uptravi.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/product-information/uptravi-epar-product-information_en.pdf",
+  "bytes": 3121293,
+  "sha256": "4d844da5fca00693ca71123bccf29f73c6fef6cc58001bcf22168f0e68d3056f"
+ },
+ {
+  "file": "sop_cdc_vaccine_storage.pdf",
+  "url": "https://www.cdc.gov/vaccines/hcp/downloads/storage-handling-toolkit-SOP.pdf",
+  "error": "curl: (22) The requested URL returned error: 403"
+ },
+ {
+  "file": "template_monograph.docx",
+  "url": "https://www.canada.ca/content/dam/hc-sc/documents/programs/consultation-changes-2020-product-monograph-guidance-master-template/master-template/master-template.docx",
+  "error": "curl: (28) Operation timed out after 90004 milliseconds with 0 bytes received\ncurl: (28) Operation timed out after 90004"
+ },
+ {
+  "file": "toolkit_cdc_vaccine_storage.pdf",
+  "url": "https://stacks.cdc.gov/view/cdc/123596/cdc_123596_DS1.pdf",
+  "error": "curl: (22) The requested URL returned error: 403"
+ },
+ {
+  "file": "withdrawal_report_nidlegy.pdf",
+  "url": "https://www.ema.europa.eu/en/documents/withdrawal-report/withdrawal-assessment-report-nidlegy_en.pdf",
+  "bytes": 5813520,
+  "sha256": "5728cea8f9c69b4cbc26012dfeb9b357ccf1e8f1530cd4be18be29d901fd24da"
+ }
+]

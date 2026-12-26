@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+real_docs/files/
+real_docs/packages/
+real_docs/packages.json
+rag-store/

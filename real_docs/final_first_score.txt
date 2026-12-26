@@ -1,0 +1,14 @@
+
+Table cells: 23 of 24 right (95.8%)
+   miss  review_statistical_217806 p51 [Tier 1* / Attribute]: wanted '(90, 95)', row [('Assay Parameter', 'Tier 1*'), ('Attribute', 'CP factor'), ('Values for (p, q)', '(90, 95)'), ('DSCP calculated confidence limit for the q-th quantile Applicant’s DSCP from T2DM', '1.22'), ('by the p% confidence limit for the q-th quantile Applicant’s DSCP from CWM', '1.30'), ('lower confidence limit for the q-th quantile Reviewer’s DSCP from CWM', '1.35')]
+
+Questions answered by the best 5 of 9,539 passages: 8 of 10 right (80.0%)
+   miss  How many patients had nausea with etelcalcetide compared with cinacalcet? (assessment_parsabiv), got assessment_parsabiv.pdf p95 text; assessment_parsabiv.pdf p59 text; assessment_parsabiv.pdf p79 text; assessment_parsabiv.pdf p60 text; assessment_parsabiv.pdf p90 text
+   miss  How many patients completed all four administrations of L19IL2/L19TNF? (withdrawal_report_nidlegy), got withdrawal_report_nidlegy.pdf p155 text; withdrawal_report_nidlegy.pdf p152 table; withdrawal_report_nidlegy.pdf p217 text; withdrawal_report_nidlegy.pdf p220 text; withdrawal_report_nidlegy.pdf p217 text
+   3 of 10 already by the first passage
+
+Approved without a person: 46 of 50
+   certificate_srm_914b: needs_review: Document type is clear: Another document type fits about as well.
+   review_integrated_217785: needs_review: Scanned text is readable: Some text on page(s) 72, 125, 145, 170, 354, 436 was hard to read. Compare it with the page.
+   review_other_761248: needs_review: Scanned text is readable: Some text on page(s) 11 was hard to read. Compare it with the page.
+   review_statistical_217806: needs_review: Scanned text is readable: Some text on page(s) 17 was hard to read. Compare it with the page.

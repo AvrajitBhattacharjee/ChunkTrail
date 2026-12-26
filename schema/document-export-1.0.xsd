@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:simpleType name="Confidence"><xs:restriction base="xs:decimal">
+    <xs:minInclusive value="0"/><xs:maxInclusive value="1"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="BBox"><xs:annotation><xs:documentation>x0,top,x1,bottom in points (1/72 inch) from the top left of the page</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"><xs:pattern value="-?\d+,-?\d+,-?\d+,-?\d+"/></xs:restriction></xs:simpleType>
+  <xs:attributeGroup name="Place">
+    <xs:attribute name="page" type="xs:positiveInteger"/>
+    <xs:attribute name="pageEnd" type="xs:positiveInteger"/>
+    <xs:attribute name="bbox" type="BBox"/>
+  </xs:attributeGroup>
+  <xs:element name="DocumentExport"><xs:complexType><xs:sequence>
+    <xs:element name="DocumentMetadata"><xs:complexType><xs:sequence>
+      <xs:element name="SourceFileName" type="xs:string"/>
+      <xs:element name="SourceSha256" type="xs:string"/>
+      <xs:element name="ExternalId" type="xs:string" minOccurs="0"/>
+      <xs:element name="Version" type="xs:positiveInteger"/>
+      <xs:element name="Title" type="xs:string" minOccurs="0"/>
+      <xs:element name="DocumentType" type="xs:string" minOccurs="0"/>
+      <xs:element name="PageCount" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="ValidationStatus" type="xs:string"/>
+      <xs:element name="TextCoverage" type="Confidence" minOccurs="0"/>
+      <xs:element name="DecidedBy" type="xs:string" minOccurs="0"/>
+      <xs:element name="DecidedAt" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="CallerValue" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:simpleContent>
+        <xs:extension base="xs:string"><xs:attribute name="name" use="required"/></xs:extension></xs:simpleContent></xs:complexType></xs:element>
+    </xs:sequence></xs:complexType></xs:element>
+    <xs:element name="ExtractedFields"><xs:complexType><xs:sequence>
+      <xs:element name="Field" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:choice minOccurs="0">
+        <xs:element name="Value" type="xs:string"/><xs:element name="RawValue" type="xs:string"/></xs:choice>
+        <xs:attribute name="name" use="required"/><xs:attribute name="dataType" use="required"/>
+        <xs:attribute name="confidence" type="Confidence" use="required"/>
+        <xs:attributeGroup ref="Place"/><xs:attribute name="problem"/><xs:attribute name="correctedBy"/>
+      </xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="AdditionalFields"><xs:complexType><xs:sequence>
+      <xs:element name="Field" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+        <xs:element name="Value" type="xs:string"/></xs:sequence>
+        <xs:attribute name="label" use="required"/><xs:attribute name="confidence" type="Confidence" use="required"/>
+        <xs:attributeGroup ref="Place"/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="ExtractedTables"><xs:complexType><xs:sequence>
+      <xs:element name="Table" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+        <xs:element name="Columns"><xs:complexType><xs:sequence>
+          <xs:element name="Column" maxOccurs="unbounded"><xs:complexType>
+            <xs:attribute name="name" use="required"/><xs:attribute name="label" use="required"/></xs:complexType></xs:element>
+        </xs:sequence></xs:complexType></xs:element>
+        <xs:element name="Row" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+          <xs:element name="Cell" maxOccurs="unbounded"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+            <xs:attribute name="column" use="required"/><xs:attribute name="confidence" type="Confidence" use="required"/>
+            <xs:attribute name="page" type="xs:positiveInteger"/><xs:attribute name="bbox" type="BBox"/>
+          </xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence>
+          <xs:attribute name="index" type="xs:positiveInteger" use="required"/></xs:complexType></xs:element>
+        <xs:element name="Note" type="xs:string" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/><xs:attribute name="name"/><xs:attribute name="caption"/>
+        <xs:attribute name="stableId" use="required"/><xs:attribute name="change"/><xs:attribute name="duplicateOf"/>
+        <xs:attribute name="path"/><xs:attribute name="assetRef" type="xs:anyURI"/><xs:attributeGroup ref="Place"/>
+      </xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="Sections"><xs:complexType><xs:sequence>
+      <xs:element name="Section" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+        <xs:element name="Tag" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Text" type="xs:string" minOccurs="0"/></xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/><xs:attribute name="stableId" use="required"/>
+        <xs:attribute name="path"/><xs:attribute name="confidence" type="Confidence"/><xs:attribute name="change"/>
+        <xs:attribute name="duplicateOf"/><xs:attribute name="href" type="xs:anyURI"/><xs:attributeGroup ref="Place"/>
+      </xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="Figures"><xs:complexType><xs:sequence>
+      <xs:element name="Figure" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+        <xs:attribute name="id" type="xs:ID" use="required"/><xs:attribute name="stableId" use="required"/><xs:attribute name="path"/>
+        <xs:attribute name="assetRef" type="xs:anyURI"/><xs:attributeGroup ref="Place"/></xs:complexType></xs:element>
+    </xs:sequence></xs:complexType></xs:element>
+    <xs:element name="ValidationResults"><xs:complexType><xs:sequence>
+      <xs:element name="Check" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+        <xs:attribute name="label" use="required"/><xs:attribute name="status" use="required"/>
+        <xs:attribute name="severity" use="required"/><xs:attribute name="page" type="xs:positiveInteger"/>
+        <xs:attribute name="acceptedBy"/><xs:attribute name="reason"/>
+      </xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+  </xs:sequence>
+  <xs:attribute name="schemaVersion" use="required"/><xs:attribute name="documentId" use="required"/>
+  <xs:attribute name="exportTimestamp" type="xs:dateTime" use="required"/></xs:complexType></xs:element>
+</xs:schema>

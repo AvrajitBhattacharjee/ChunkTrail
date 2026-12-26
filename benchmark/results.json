@@ -1,0 +1,57 @@
+[
+  {
+    "group": "PDF, tables with lines",
+    "documents": 30,
+    "type": 1.0,
+    "fields": 1.0,
+    "cells": 1.0,
+    "verdicts": 1.0,
+    "words": 1.0,
+    "failures_shown_as_pass": 0,
+    "seconds_per_document": 0.11
+  },
+  {
+    "group": "PDF, tables without lines",
+    "documents": 30,
+    "type": 1.0,
+    "fields": 1.0,
+    "cells": 1.0,
+    "verdicts": 1.0,
+    "words": 1.0,
+    "failures_shown_as_pass": 0,
+    "seconds_per_document": 0.12
+  },
+  {
+    "group": "Word",
+    "documents": 30,
+    "type": 1.0,
+    "fields": 1.0,
+    "cells": 1.0,
+    "verdicts": 1.0,
+    "words": 1.0,
+    "failures_shown_as_pass": 0,
+    "seconds_per_document": 0.19
+  },
+  {
+    "group": "Scan, tables with lines",
+    "documents": 18,
+    "type": 1.0,
+    "fields": 1.0,
+    "cells": 0.9879,
+    "verdicts": 1.0,
+    "words": 1.0,
+    "failures_shown_as_pass": 0,
+    "seconds_per_document": 22.33
+  },
+  {
+    "group": "Scan, tables without lines",
+    "documents": 18,
+    "type": 1.0,
+    "fields": 1.0,
+    "cells": 0.997,
+    "verdicts": 1.0,
+    "words": 1.0,
+    "failures_shown_as_pass": 0,
+    "seconds_per_document": 22.15
+  }
+]

@@ -1,0 +1,257 @@
+# Document types. No code is needed to add one: copy a block and edit it, or
+# use the Document types page in the UI.
+#
+# match     phrases that identify the type, with a weight
+# fields    values to extract; "labels" are the names printed in the document
+#           type: text | date | number | signature
+#           "phrases": patterns for values that only stand in a sentence;
+#           the part in brackets is the value
+#           "headings": the value is the text right below one of these headings
+# review    "always" sends every document of the type to a person. Without it,
+#           a document that passes all checks is approved automatically
+# checks    rules that run on the extracted data
+#
+# Text next to a label that no field claims is still returned, as an
+# "additional field".
+
+settings:
+  min_type_score: 4               # below this the type is "general"
+  max_chunk_words: 300
+
+tags:                             # business terms added to matching chunks
+  Storage: [store at, storage, refrigerat, keep container]
+  Safety: [protective, gloves, hazard, spill, safety]
+  Deviation: [deviation, out of specification, oos, non-conformance]
+  Cleaning: [clean, rinse, sanitis, sanitiz, swab]
+  Stability: [stability, shelf life, retest]
+
+types:
+  sop:
+    label: Standard operating procedure
+    match:
+      standard operating procedure: 5
+      sop: 2
+      purpose: 1
+      scope: 1
+      responsibilities: 1
+      procedure: 1
+      effective date: 1
+    fields:
+      DocumentNumber:
+        labels: [SOP No, SOP Number, Document No, Document Number, Doc No]
+        required: true
+        pattern: "[A-Z]{2,}[-/ ]?[A-Z0-9][A-Z0-9/-]*"
+      Version: {labels: [Version, Revision, Rev, Version No], required: true}
+      EffectiveDate: {labels: [Effective Date, Date Effective], type: date, required: true}
+      NextReviewDate: {labels: [Next Review Date, Review Date, Next Review], type: date}
+      Department: {labels: [Department, Owner Department]}
+      Author: {labels: [Author, Prepared By, Written By]}
+      Approver: {labels: [Approver, Approved By], required: true}
+    checks:
+      - {type: date_order, before: EffectiveDate, after: NextReviewDate}
+      - {type: not_past, field: NextReviewDate}
+      - type: sections
+        required:
+          Purpose: [purpose, objective]
+          Scope: [scope]
+          Responsibilities: [responsibilit]
+          Procedure: [procedure]
+          References: [reference]
+          Revision history: [revision history, change history, document history]
+
+  coa:
+    label: Certificate of analysis
+    match:
+      certificate of analysis: 6
+      specification: 1
+      result: 1
+      assay: 1
+      batch: 1
+      retest: 1
+    fields:
+      ProductName: {labels: [Product, Product Name, Material, Material Name], required: true}
+      BatchNumber: {labels: [Batch No, Batch Number, Lot No, Lot Number, Lot, Batch], required: true}
+      ManufactureDate: {labels: [Manufacture Date, Date of Manufacture, Mfg Date, Manufacturing Date], type: date, required: true}
+      ExpiryDate: {labels: [Expiry Date, Expiration Date, Retest Date, Exp Date], type: date, required: true}
+      Manufacturer: {labels: [Manufacturer, Manufactured By, Site]}
+      ReviewerSignaturePresent: {labels: [Reviewer Signature, Approved By Signature, QA Signature], type: signature}
+    checks:
+      - {type: date_order, before: ManufactureDate, after: ExpiryDate}
+      - type: limits
+        name: [test, test parameter, parameter, analysis]
+        limit: [specification, limit, limits, acceptance criteria]
+        result: [result, results, actual, found]
+        status: [status, conclusion, pass/fail]
+
+  batch_record:
+    label: Batch manufacturing record
+    match:
+      batch manufacturing record: 6
+      batch production record: 6
+      batch record: 4
+      performed by: 1
+      checked by: 1
+      yield: 1
+    fields:
+      ProductName: {labels: [Product, Product Name], required: true}
+      BatchNumber: {labels: [Batch No, Batch Number, Lot No, Lot Number], required: true}
+      BatchSize: {labels: [Batch Size, Lot Size]}
+      StartDate: {labels: [Start Date, Date Started, Manufacturing Start], type: date, required: true}
+      EndDate: {labels: [End Date, Date Completed, Manufacturing End], type: date}
+    checks:
+      - {type: date_order, before: StartDate, after: EndDate}
+      - type: limits
+        name: [parameter, operation, step]
+        limit: [limit, limits, specification, target]
+        result: [actual, result, recorded]
+      - {type: filled, columns: [[performed by, operator, done by], [checked by, verified by]]}
+      - {type: different, a: [performed by, operator, done by], b: [checked by, verified by]}
+
+  prescribing_information:
+    label: Prescribing information (US)
+    match:
+      highlights of prescribing information: 6
+      full prescribing information: 3
+      indications and usage: 1
+      dosage forms and strengths: 1
+      medication guide: 1
+    fields:
+      InitialApproval: {labels: ["Initial U.S. Approval", Initial US Approval]}
+      Revised: {labels: [Revised], type: date}
+
+  product_information:
+    label: Product information (EU)
+    match:
+      summary of product characteristics: 6
+      name of the medicinal product: 3
+      qualitative and quantitative composition: 2
+      package leaflet: 2
+      pharmaceutical form: 1
+      marketing authorisation holder: 1
+    fields:
+      ProductName: {headings: [Name of the medicinal product]}
+      ActiveSubstance: {labels: [Active substance, Active substances], headings: ["Statement of active substance(s)"]}
+      PharmaceuticalForm: {headings: [Pharmaceutical form]}
+      AuthorisationHolder: {labels: [Marketing Authorisation Holder], headings: [Marketing authorisation holder]}
+      AuthorisationNumber: {headings: ["Marketing authorisation number(s)"]}
+
+  assessment_report:
+    label: Regulatory assessment report
+    match:
+      assessment report: 6
+      integrated review: 6
+      multi-disciplinary review and evaluation: 6
+      statistical review: 6
+      statistical review and evaluation: 3
+      product quality review: 6
+      proprietary name review: 6
+      proprietary name memorandum: 6
+      other reviews: 6
+      "other review(s)": 6
+      center for drug evaluation and research: 3
+      scientific discussion: 1
+      benefit-risk: 1
+    fields:
+      ProcedureNumber: {labels: [Procedure No, Procedure Number]}
+      ApplicationNumber: {labels: [Application Number, "NDA/BLA #", NDA Number, BLA Number, Application Type and Number, Application Type/Number]}
+      ProductName:
+        labels: [Invented name, Product Name, Drug Name, Drug Product Name, Proprietary Name, "(Proposed) proprietary name", Trade Name, Product Name and Strength]
+        phrases:
+          - "[Aa]ssessment report\\s+([A-Z][\\w-]+(?: [\\w-]+){0,3}?)\\s+(?:International non-proprietary|Common) name"
+          - "variation application\\s+([A-Z][\\w-]+ \\([^)]{3,60}\\))"
+      ActiveSubstance:
+        labels: [International non-proprietary name, Common name, Established Name, Established/Proper Name, Active substance]
+      Applicant:
+        labels: [Applicant, Applicant Name, Applicant/Sponsor, Applicant/Sponsor Name, Sponsor]
+        phrases: ["[Tt]he applicant ([A-Z].{2,80}?) submitted"]
+
+  clinical_protocol:
+    label: Clinical trial protocol
+    match:
+      clinical trial protocol: 6
+      clinical study protocol: 6
+      study protocol: 5
+      inclusion criteria: 1
+      exclusion criteria: 1
+      study design: 1
+    fields:
+      ProtocolNumber: {labels: [Protocol Number, Protocol No, Study Number, Protocol ID]}
+      ProtocolTitle: {labels: [Protocol Title, Study Title, Title, Official Title]}
+      Phase: {labels: [Study Phase, Phase]}
+      Sponsor: {labels: [Sponsor, Sponsor Name, Study Sponsor]}
+
+  statistical_analysis_plan:
+    label: Statistical analysis plan
+    match:
+      statistical analysis plan: 6
+      analysis sets: 1
+      analysis populations: 1
+      estimands: 1
+      sample size: 1
+    fields:
+      ProtocolNumber: {labels: [Protocol Number, Protocol No, Study Number, Protocol ID]}
+      ProtocolTitle: {labels: [Protocol Title, Study Title, Title, Official Title]}
+      Sponsor: {labels: [Sponsor, Sponsor Name, Study Sponsor]}
+      Version: {labels: [Version, SAP Version, Version number]}
+
+  informed_consent:
+    label: Informed consent form
+    match:
+      informed consent form: 6
+      informed consent: 4
+      consent to participate: 5
+      consent form: 4
+      participant: 1
+    fields:
+      ProtocolNumber: {labels: [Protocol Number, Protocol No, Sponsor Protocol No, "IRB #", IRB Number, Study Number]}
+      StudyTitle: {labels: [Study Title, Title, Protocol Title, Title of Study, Title of the study, Title of the research experiment]}
+      Investigator: {labels: [Principal Investigator, Investigator, Study Doctor]}
+      Sponsor: {labels: [Sponsor, Funding Source]}
+
+  inspection_report:
+    label: Inspection report
+    match:
+      public inspection report: 7
+      inspection report: 5
+      inspectional observations: 6
+      summary of the findings and comments: 2
+      dates of inspection: 1
+    fields:
+      InspectionDates: {labels: [Dates of inspection, Inspection dates, Date of inspection]}
+      Manufacturer: {labels: [Name of manufacturer, Manufacturer, Name of the manufacturer]}
+
+  guideline:
+    label: Guideline
+    match:
+      harmonised guideline: 6
+      harmonised tripartite guideline: 6
+      ich guideline: 5
+      guidance for industry: 6
+      good manufacturing practice: 4
+      good distribution practice: 5
+      who technical report series: 5
+      guidelines: 2
+      guideline: 2
+
+  safety_data_sheet:
+    label: Safety data sheet
+    match:
+      safety data sheet: 6
+      occupational safety and health administration: 5
+      hazards identification: 2
+      first aid measures: 1
+      toxicological information: 1
+    fields:
+      ProductName: {labels: [Product Name, Substance Name, Product Identifier, "SRM Name"]}
+      CasNumber: {labels: [CAS Number, CAS No, "CAS #"]}
+
+  reference_certificate:
+    label: Reference material certificate
+    match:
+      standard reference material: 9
+      reference material certificate: 6
+      certified values: 1
+    fields:
+      IssueDate: {labels: [Certificate Issue Date, Issue Date, Date of Issue], type: date}
+      Purpose: {labels: [Purpose]}
+      Expiration: {labels: [Expiration of Certification, Period of Validity]}

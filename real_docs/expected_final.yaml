@@ -1,0 +1,46 @@
+# Third set: random pages (seed 2026) not seen while the rules were written.
+# Scored once at the end and left as it came out.
+fields: {}
+tables:
+  assessment_parsabiv:
+    - [71, Nausea, Cinacalcet, 77 (22.6)]
+    - [71, Vomiting, Placebo, 26 (5.1)]
+    - [71, Blood calcium decreased, Study 2012360 AMG 416, 233 (68.9)]
+    - [71, Hypocalcaemia, "AMG 416 (N = 503)", 35 (7.0)]
+    - [71, Muscle spasms, Cinacalcet, 20 (5.9)]
+  withdrawal_report_nidlegy:
+    - [155, "4", OVERALL, "111"]
+    - [155, "3", OVERALL, 14.87%]
+    - [155, "2", 02/15, 15.57%]
+  review_integrated_217785:
+    - [481, "Two pathologists disagree, n (%)", 100 mg, 65 (22)]
+    - [481, "Responder; two pathologists agree, n (%)", Placebo, 15 (5)]
+    - [481, "Nonresponder; two pathologists agree, n (%)", 80 mg, 209 (70)]
+  review_multidiscipline_217469:
+    - [158, TEAEs, CyclASol 0.1%, 217 (29.4%)]
+    - [158, Non-Ocular TEAEs, Vehicle, 58 (9.2%)]
+    - [158, AEs Leading to Treatment Discontinuation, CyclASol 0.05%, 1 (2.0%)]
+  sap_nct04701983:
+    - [68, Week 12 (Visit 8), Itepekimab, 71-126]
+    - [68, Week 0 (Visit 2), antibody, ≤1]
+    - [68, Week 24 (Visit 14), archival samples, 127-266]
+    - [68, Week 52, Targeted, "365"]
+  label_jardiance:
+    - [31, Number of patients, Placebo, n=53]
+    - [31, Baseline (mean), 10 mg, "154"]
+    - [31, Change from baselinec, Placebo, "17"]
+  review_statistical_217806:
+    - [51, Tier 2b, T2DM, 14.5%]
+    - [51, Tier 4a, Reviewer, 9.5%]
+    - [51, Tier 1*, Attribute, "(90, 95)"]
+questions:
+  - ["How many patients had nausea with etelcalcetide compared with cinacalcet?", assessment_parsabiv, 77 (22.6)]
+  - ["How many patients completed all four administrations of L19IL2/L19TNF?", withdrawal_report_nidlegy, 56.92%]
+  - ["What was the NASH resolution response rate with resmetirom 100 mg at week 52 when pathologists disagreed?", review_integrated_217785, 65 (22)]
+  - ["What share of patients on vehicle had ocular adverse events with CyclASol in the pooled safety set?", review_multidiscipline_217469, 84 (13.4%)]
+  - ["What change in HbA1c did JARDIANCE give in children with type 2 diabetes?", label_jardiance, Pediatric Patients Aged 10 to 17]
+  - ["What cut point did the reviewer calculate for tier 4 neutralization?", review_statistical_217806, 9.5%]
+  - ["What are the normal androstenedione values for adult women after menopause?", sap_nct04490915, 20-75 ng/dL]
+  - ["When are blood samples for itepekimab concentration in serum taken at week 24?", sap_nct04701983, 127-210]
+  - ["Did adverse events lead to discontinuation of TAK-755 in children?", assessment_adzynma, leading to study]
+  - ["How much did resmetirom improve NAS by at least 2 points?", assessment_rezdiffra, "41.3"]

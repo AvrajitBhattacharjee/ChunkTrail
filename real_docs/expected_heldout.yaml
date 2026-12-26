@@ -1,0 +1,58 @@
+# Pages picked at random and written down after the table rules were changed,
+# without looking at ChunkTrail's output. Report the first score as it is.
+fields: {}
+tables:
+  smpc_tabrecta:
+    - [13, "Partial response (PR), n (%)", Cohort 4, 27 (39.1)]
+    - [13, "Complete response (CR), n (%)", Cohort 6, 0 (0.0)]
+    - [13, "Number of responders, n", Overall previously, "44"]
+  label_blujepa:
+    - [15, Clinical cure, Nitrofurantoin, 175/275 (63.6)]
+    - [15, Microbiological response, Treatment Difference, "6.0 (-1.2, 13.1)"]
+    - [15, Composite responsea, BLUJEPA, 174/336 (51.8)]
+  sap_nct04490915:
+    - [33, Week 9, Target Study Day, "63"]
+    - [33, Month 9, Analysis Window, 239 to 266]
+    - [33, Week 24, Analysis Window, 155 to 182]
+  assessment_rezdiffra:
+    - [59, T1/2 (h), Cirrhotic, 2.91 (10.1)]
+    - [59, Cmax (ng/mL), Non-cirrhotic, "2,490 (94.7)"]
+    - [59, Tmax (h), Moderate HI, "4.00"]
+  label_ocrevus:
+    - [14, Annualized Relapse Rate (Primary Endpoint), Study 1 OCREVUS, "0.156"]
+    - [14, Mean number of T1 Gd-enhancing lesions per MRI, Study 2 REBIF, "0.416"]
+  withdrawal_report_nidlegy:
+    - [103, 4 dated 12/12/2018, Patients enrolled, "77"]
+    - [103, 6 dated 08/02/2022, EC, 23/03/2022]
+    - [103, Minor, Arm 1, "1104"]
+    - [103, Skipping of dose admin., Total, "17"]
+  protocol_nct02558296:
+    - [106, Mortality, From 400, "35"]
+    - [106, Hospital. for HF, Total of 1650, "62"]
+    - [106, Myocardial infarction, No prior, 3.2%]
+  review_integrated_217785:
+    - [410, Validated assay range, Method Details, "• Resmetirom: 1 to 1000 ng/mL in human plasma"]
+  review_multidiscipline_217469:
+    - [144, CYS-004 (pivotal), Study Population, 834 subjects with DED]
+    - [144, CYS-003 (pivotal), Duration, 3 months]
+  sap_nct04701983:
+    - [66, Week 8 (Visit 6), Targeted study day, "57"]
+    - [66, Week 12 (Visit 8), SGRQ, 2-126]      # corrected: first written as 71-126, a slip in reading the page
+    - [66, Week 52, Pre-BD, 351-379]
+  orphan_report_4444:
+    - [7, France, Calculated Total, "2681"]
+    - [7, Cyprus, Actual Reported, "5.9 – 56.3 (Tefler, 2006; Kattamis, 2020)"]
+    - [7, Austria, Population Estimate, "8,858.8"]
+questions:
+  - ["What was the partial response rate in the Tabrecta GEOMETRY mono-1 trial for previously treated patients?", smpc_tabrecta, 43 (43.0)]
+  - ["What was the clinical cure rate of nitrofurantoin compared with BLUJEPA?", label_blujepa, 196/298]
+  - ["Which day range counts as the month 9 visit for crinecerfont in adults?", sap_nct04490915, 239 to 266]
+  - ["What is the half-life of resmetirom in cirrhotic patients?", assessment_rezdiffra, 2.91 (10.1)]
+  - ["What was the annualized relapse rate with OCREVUS versus REBIF?", label_ocrevus, "0.156"]
+  - ["How many major protocol deviations were there in the Nidlegy trial?", withdrawal_report_nidlegy, "1104"]
+  - ["What is the estimated 2 year rate of myocardial infarction in patients with prior heart failure?", protocol_nct02558296, 4.5%]
+  - ["What is the validated assay range for resmetirom in human plasma?", review_integrated_217785, 1 to 1000 ng/mL]
+  - ["How many subjects were in study CYS-004?", review_multidiscipline_217469, 834 subjects]
+  - ["What is the prevalence of beta-thalassaemia in Cyprus?", orphan_report_4444, "4931"]
+  - ["Which ethnic groups took part in the Adzynma prophylaxis studies?", assessment_adzynma, 40 white subjects]
+  - ["What is the time window for the week 52 spirometry in the itepekimab study?", sap_nct04701983, 351-379]

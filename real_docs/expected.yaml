@@ -1,0 +1,128 @@
+# Correct answers, read by eye from the pages with a different PDF engine
+# before ChunkTrail's output was looked at. A list means any one is right.
+
+fields:
+  assessment_adzynma: {ProcedureNumber: EMEA/H/C/006198/0000, ProductName: Adzynma, ActiveSubstance: rADAMTS13, Applicant: Takeda Manufacturing Austria AG}
+  assessment_parsabiv: {ProcedureNumber: EMEA/H/C/003995/0000, ProductName: Parsabiv, ActiveSubstance: etelcalcetide, Applicant: Amgen Europe B.V.}
+  assessment_rezdiffra: {ProcedureNumber: EMEA/H/C/006220/0000, ProductName: Rezdiffra, ActiveSubstance: resmetirom, Applicant: Madrigal Pharmaceuticals EU Limited}
+  withdrawal_report_nidlegy: {ProcedureNumber: EMEA/H/C/005651/0000, ProductName: Nidlegy, ActiveSubstance: bifikafusp alfa / onfekafusp alfa}
+  orphan_report_4444: {ProductName: [Reblozyl, Reblozyl (luspatercept)], ActiveSubstance: luspatercept, Applicant: Bristol-Myers Squibb Pharma EEIG}
+  review_integrated_217785: {ApplicationNumber: ["217785", NDA 217785], ProductName: REZDIFFRA, ActiveSubstance: resmetirom, Applicant: "Madrigal Pharmaceuticals, Inc."}
+  review_multidiscipline_217469: {ApplicationNumber: [NDA 217469, 217469Orig1s000], ProductName: Veyve, ActiveSubstance: "cyclosporine ophthalmic solution, 0.1%", Applicant: Novaliq GmbH}
+  review_name_212849: {ApplicationNumber: [NDA 212849, "212849"], ProductName: [Rykindo, "Rykindo (risperidone) for extended-release injectable suspension, 12.5 mg, 25 mg, 37.5 mg, and 50 mg"], Applicant: "Shandong Luye Pharmaceutical Co., Ltd. (Shandong Luye)"}
+  review_other_761248: {ApplicationNumber: [BLA-761248, "BLA #761248", 761248Orig1s000], ProductName: KISUNLA (donanemab-azbt), Applicant: Eli Lilly and Company}
+  review_statistical_217806: {ApplicationNumber: [NDA 217806, 217806Orig1s000], ProductName: [Tirzepatide, Zepbound (tirzepatide)], Applicant: Eli Lilly and Company}
+  quality_review_219209: {ApplicationNumber: ["219209", 219209Orig1s000], ProductName: Journavx (suzetrigine tablets), Applicant: Vertex Pharmaceuticals}
+  protocol_nct02558296: {ProtocolNumber: THR-1442-C-476, Phase: "3", Sponsor: "Theracos Sub, LLC.", ProtocolTitle: A double blind placebo controlled study to evaluate the effects of bexagliflozin on hemoglobin A1c in patients with type 2 diabetes and increased risk of cardiovascular adverse events}
+  sap_nct04490915: {ProtocolNumber: NBI-74788-CAH3003, Sponsor: "Neurocrine Biosciences, Inc.", Version: "3.0", ProtocolTitle: "A Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety and Efficacy of Crinecerfont (NBI-74788) in Adult Subjects with Classic Congenital Adrenal Hyperplasia, Followed by Open-Label Treatment"}
+  sap_nct04806451: {ProtocolNumber: NBI-74788-CAH2006, Sponsor: "Neurocrine Biosciences, Inc.", Version: "2.0", ProtocolTitle: "A Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety and Efficacy of Crinecerfont (NBI-74788) in Pediatric Subjects with Classic Congenital Adrenal Hyperplasia, Followed by Open-Label Treatment"}
+  sap_nct05915702: {ProtocolNumber: "21181", Sponsor: Bayer AG, Version: ["2.0", 2.0 Final], ProtocolTitle: "A multicenter, randomized, prospective double-blind, cross-over Phase 3 study to evaluate the efficacy and safety of 0.04 mmol Gd/kg body weight of gadoquatrane for MRI in adults with known or suspected pathology of the central nervous system (CNS), compared to 0.1 mmol Gd/kg approved macrocyclic gadolinium-based contrast agents (GBCAs)"}
+  consent_nct05318040: {ProtocolNumber: VG-CMS121-101, Sponsor: "Virogenics, Inc.", Investigator: "Scott Rasmussen, M.D."}
+  consent_nct06529081: {StudyTitle: Evaluation of radiotherapy strategies used in combination treatment of small cell lung cancer at the stage of extensive disease - a research experiment, Sponsor: "Regional Multi-Specialist Centre for Oncology and Traumatology Pabianicka 62, 93-513 Łódź"}
+  consent_nct06545656: {ProtocolNumber: ["7429", NCT06545656], StudyTitle: Daily Doxy, Investigator: "Colleen Kelley, MD, MPH", Sponsor: "Centers for Disease Control and Prevention (CDC), Division of HIV/AIDS Prevention"}
+  inspection_who_lupin: {InspectionDates: 8-11 September 2025, Manufacturer: "Lupin Limited, Nagpur"}
+  inspection_who_pharmevo: {InspectionDates: 11 – 13 September 2024, Manufacturer: PharmEvo (Pvt.) Ltd.}
+  safety_data_sheet_914b: {ProductName: Creatinine}
+  certificate_srm_1950: {IssueDate: "2023-10-12"}
+  certificate_srm_967b: {IssueDate: "2023-09-29"}
+  certificate_srm_914b: {IssueDate: "2018-11-21"}
+  label_blujepa: {InitialApproval: "2025", Revised: "2025-03"}
+  label_jardiance: {InitialApproval: "2014", Revised: "2025-10"}
+  label_journavx: {InitialApproval: "2025", Revised: "2025-01"}
+  label_ocrevus: {InitialApproval: "2017", Revised: "2025-08"}
+
+# file: [page, row label, words of the column heading, value]
+tables:
+  smpc_rezdiffra:
+    - [9, "Type 2 diabetes, n (%)", Overall, 614 (67)]
+    - [9, "F3, n (%)", Overall, 583 (64)]
+    - [9, NASH Resolution (%), 100 mg, "30"]
+    - [9, Fibrosis Improvement (%), Placebo, "17"]
+    - [11, "Cmax,ss (ng/mL)", 100 mg, 953 (46.1)]
+    - [11, "AUCtau,ss (ng*h/mL)", 80 mg, 5780 (66.1)]
+  smpc_uptravi:
+    - [14, Death up to study closured n (%), Selexipag, 100 (17.4%)]
+    - [14, Disease progressionb n (%), p-value, < 0.0001]
+    - [14, Hospitalisation due to PAHb n (%), Placebo, 109 (18.7%)]
+  label_journavx:
+    - [5, Pruritus, JOURNAVX, 18 (2.1)]
+    - [5, Muscle spasms, Placebo, 2 (0.5)]
+    - [5, Rash, HB/APAP, 6 (0.7)]
+    - [9, "Time to 90% Steady State, days", M6-SUZ, "5"]
+    - [9, "Median Tmax (range), hours", Suzetrigine, "3.0 hours (1.50, 5.03)"]
+  label_jardiance:
+    - [8, Dyslipidemia, 25 mg, "2.9"]
+    - [8, Urinary tract infectiona, Placebo, "7.6"]
+    - [8, Nausea, 10 mg, "2.3"]
+  protocol_nct02558296:
+    - [86, I, Functional Capacity, "Patients with cardiac disease but resulting in no limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation, dyspnea or anginal pain."]
+  sap_nct04806451:
+    - [30, Week 16, Target Study Day, "112"]
+    - [30, Week 40, Analysis Window, 267 to 294]
+    - [30, Week 32, Analysis Window, 211 to 238]
+  guideline_ich_q2r2:
+    - [9, Content uniformity, Low end, 70% of declared content]
+    - [9, Impurity (1), High end, 120% of specification acceptance criterion]
+  certificate_srm_1950:
+    - [1, Cholesterol, Mass Concentration, 151.4 ± 3.3]
+    - [2, Lysine, Mass Fraction, 20.0 ± 1.9]
+    - [2, Valine, Amount-of-substance, 182.2 ± 10.4]
+    - [3, Glucose, Amount-of-substance, 4.560 ± 0.056]
+    - [3, Testosterone, Mass Concentration, 2.214 ± 0.047]
+    - [3, Sodium, Coverage Factor, "1.972"]
+  review_statistical_217806:
+    - [19, Randomized, TZP 10 mg, "636"]
+    - [19, Discontinued study, Placebo, 148 (23.0%)]
+    - [19, Pregnancy, Total, 19 (0.7%)]
+    - [22, Asian, 15 mg, 66 (10.5)]
+    - [22, Mean (SD), Total, 44.9 (12.5)]
+    - [22, United States, Placebo, 288 (44.8)]
+  review_integrated_217785:
+    - [2, PDUFA goal date, "", 3/14/2024]
+    - [2, Dosage form(s)/formulation(s), "", Tablet]
+    - [62, Cmax (ng/mL), 100 mg, 971 (40.9)]
+    - [62, Active moieties, Drug Information, Resmetirom]
+  review_multidiscipline_217469:
+    - [2, PDUFA Goal Date, "", "June 8, 2023"]
+    - [2, Trade Name, "", Veyve]
+  quality_review_219209:
+    - [2, Maximum Daily Dose, "", 150 mg]
+    - [2, Drug Substance, Secondary, Katie Duncan]
+  inspection_who_lupin:
+    - [1, Type of inspection, "", Routine GMP inspection]
+    - [1, "Unit/block/workshop number", "", Block-2 (Block-1 having chemical and microbiology laboratory)]
+  inspection_who_pharmevo:
+    - [1, Inspection record number, "", INSP-FPP-2023-0031]
+
+# [question, file, words that must be in the passage]
+questions:
+  - ["What is the recommended dose of Tabrecta?", smpc_tabrecta, 400 mg orally twice daily]
+  - ["What is the recommended dosage of BLUJEPA?", label_blujepa, "1,500 mg"]
+  - ["How many years should API batch records be retained after distribution?", guideline_ich_q7, at least 3 years after the batch]
+  - ["How long must batch documentation be kept after expiry of the batch?", gmp_eu_chapter4, one year after expiry]
+  - ["What is risk communication?", guideline_ich_q9r1, Risk communication is the sharing]
+  - ["What is the shelf life of an unopened bottle of Uptravi?", smpc_uptravi, "Unopened bottle: 2 years"]
+  - ["How long can the prepared OCREVUS infusion be stored in the refrigerator?", label_ocrevus, up to 24 hours in the refrigerator]
+  - ["What is the molecular weight of suzetrigine?", label_journavx, 473.39 g/mol]
+  - ["Which company applied for marketing authorisation of Adzynma?", assessment_adzynma, Takeda Manufacturing Austria]
+  - ["What is Parsabiv indicated for?", assessment_parsabiv, secondary hyperparathyroidism]
+  - ["What are the steady state exposures of resmetirom 100 mg in the EU product information?", smpc_rezdiffra, "7740"]
+  - ["What is the certified value of cholesterol in frozen human plasma SRM 1950?", certificate_srm_1950, "151.4"]
+  - ["How many patients were randomised to placebo in SURMOUNT-1?", review_statistical_217806, "643"]
+  - ["What were the baseline demographics by country in SURMOUNT-1?", review_statistical_217806, Russian Federation]
+  - ["What percentage of patients had pruritus with JOURNAVX?", label_journavx, 18 (2.1)]
+  - ["What is the reportable range for content uniformity?", guideline_ich_q2r2, 70% of declared content]
+  - ["How is New York Heart Association class III defined?", protocol_nct02558296, marked limitation]
+  - ["What is the sample size of the THR-1442-C-476 study and why?", protocol_nct02558296, sample size of 1650]
+  - ["When does the week 20 analysis visit window start and end for crinecerfont in children?", sap_nct04806451, 127 to 168]
+  - ["Where does Lupin manufacture and which dosage forms are made in Nagpur?", inspection_who_lupin, Solid Oral Dosage Forms]
+  - ["What is the inspection record number for PharmEvo?", inspection_who_pharmevo, INSP-FPP-2023-0031]
+  - ["How much blood will be taken in part 1 of the CMS121 study?", consent_nct05318040, Less than 2 cups]
+  - ["Can I leave the Daily Doxy study without losing medical benefits?", consent_nct06545656, will not cause you to lose any medical benefits]
+  - ["What should user requirements specifications for computerised systems describe?", gmp_eu_annex11, required functions of the computerised system]
+  - ["What is the maximum daily dose of Journavx in the quality review?", quality_review_219209, 150 mg]
+  - ["What is the PDUFA goal date for Veyve?", review_multidiscipline_217469, "June 8, 2023"]
+  - ["What is the PDUFA goal date for REZDIFFRA NDA 217785?", review_integrated_217785, 3/14/2024]
+  - ["Is SRM 914b creatinine classified as hazardous?", safety_data_sheet_914b, NOT classified as a physical hazard]
+  - ["What does an oseltamivir 30 mg capsule contain?", leaflet_whopar_in018, 39.40 mg oseltamivir phosphate]
+  - ["Why was the name Rykindo reassessed?", review_name_212849, reassess the proposed proprietary name]
