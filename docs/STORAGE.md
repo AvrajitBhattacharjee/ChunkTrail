@@ -51,15 +51,15 @@ As an example, 56 real documents with 3,300 pages take 107 MB in the database, 1
 ## The way of one document
 
 ```mermaid
-flowchart LR
-  A[File arrives] --> B[Original in files/<br>row in documents]
-  B --> C[Queue in memory]
-  C --> D[Read, extract,<br>chunk, compare, check]
-  D --> E[Figures in files/<br>chunks, fields, checks,<br>search, bands]
-  E --> F{Approved?}
-  F -- yes --> G[passages,<br>passage_words]
-  G --> H[vectors<br>if an AI service is on]
-  F -- no --> I[Waits for a person]
+flowchart TD
+  A["File arrives"] --> B["Original saved in the files folder, row in documents"]
+  B --> C["Waiting line in memory"]
+  C --> D["Read, extract, chunk, compare, check"]
+  D --> E["Figures in the files folder; chunks, fields, checks, search, bands in the database"]
+  E --> F{"Approved?"}
+  F -->|yes| G["passages and passage_words"]
+  G --> H["vectors, if an AI service is on"]
+  F -->|no| I["Waits for a person"]
   I --> F
 ```
 
