@@ -50,17 +50,25 @@ As an example, 56 real documents with 3,300 pages take 107 MB in the database, 1
 
 ## The way of one document
 
-```mermaid
-flowchart TD
-  A["File arrives"] --> B["Original saved in the files folder, row in documents"]
-  B --> C["Waiting line in memory"]
-  C --> D["Read, extract, chunk, compare, check"]
-  D --> E["Figures in the files folder; chunks, fields, checks, search, bands in the database"]
-  E --> F{"Approved?"}
-  F -->|yes| G["passages and passage_words"]
-  G --> H["vectors, if an AI service is on"]
-  F -->|no| I["Waits for a person"]
-  I --> F
+```
+ STEP                              FILES FOLDER       DATABASE TABLES
+
+ file arrives                 -->  source.pdf         documents, audit
+     |
+ waiting line (in memory)
+     |
+ read, extract, chunk,        -->  assets/image_*     chunks, fields, checks, bands, search,
+ compare, check                                       events, audit
+     |
+ approved?  -- no -->  waits for a person, then the same question again
+     |
+    yes                       -->                     documents, events, audit
+     |
+ passages                     -->                     ai_docs, passages, passage_words
+     |
+ vectors (AI service on)      -->                     vectors, ai_log
+     |
+ search and answers           -->                     answers, ai_log
 ```
 
 1. **Import.** The SHA-256 is compared with the last version. A new file gets a row in `documents` with status `queued`,
